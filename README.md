@@ -6,7 +6,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/fluidus?color=blue&style=flat-square)](https://pypi.org/project/fluidus/)
 [![Python](https://img.shields.io/pypi/pyversions/fluidus?style=flat-square)](https://pypi.org/project/fluidus/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-green?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows%20%7C%20termux-lightgrey?style=flat-square)]()
 
 No accounts. No servers. No telemetry. Just encrypted conversation over your local network.
