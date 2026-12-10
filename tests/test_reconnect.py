@@ -1,7 +1,7 @@
 import asyncio
 import os
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 class _FakeApp:

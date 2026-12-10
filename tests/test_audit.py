@@ -1,6 +1,6 @@
 import os
 
-from fluidus_files.database import Database
+from src.database import Database
 
 
 def _setup(db_path):
@@ -38,9 +38,9 @@ def test_many_entries_valid(db_path):
 
 
 def test_audit_requires_unlock(db_path):
-    from fluidus_files.database import Database
+    from src.database import Database
 
-    fd, path = db_path + ".x", None
+    fd = db_path + ".x"
     db = Database(fd)
     assert not db.append_audit("TEST")
     assert not db.verify_audit_chain()
@@ -48,7 +48,7 @@ def test_audit_requires_unlock(db_path):
         db.close()
         os.unlink(fd)
     except Exception:
-            pass
+        pass
 
 
 def test_tampered_ciphertext_detected(db_path):

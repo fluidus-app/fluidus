@@ -1,8 +1,8 @@
 import json
 import time
 
-from fluidus_files.config import DISCOVERY_TTL
-from fluidus_files.discovery import Discovery, _Protocol
+from src.config import DISCOVERY_TTL
+from src.discovery import Discovery, _Protocol
 
 
 def _packet(

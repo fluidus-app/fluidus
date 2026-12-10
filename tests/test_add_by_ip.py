@@ -11,16 +11,16 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import (
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import (
     ed_public_to_bytes,
     generate_ed25519_private,
     sign_bytes,
     x25519_generate,
     x25519_public_to_bytes,
 )
-from fluidus_files.network import Server
-from fluidus_files.tui import (
+from src.network import Server
+from src.tui import (
     AddByIpScreen,
     FluidusApp,
     _valid_ipv4,
@@ -262,7 +262,7 @@ def test_add_by_ip_sends_to_provided_address():
     app = _FakeApp()
     mock_send = AsyncMock(return_value=None)
     with patch(
-        "fluidus_files.tui.send_request", mock_send
+        "src.tui.send_request", mock_send
     ):
         result = asyncio.run(
             FluidusApp.add_contact_by_ip(
@@ -648,7 +648,7 @@ def test_add_by_ip_screen_invalid_ip():
 
 
 def test_my_address_screen_fields():
-    from fluidus_files.tui import MyAddressScreen
+    from src.tui import MyAddressScreen
 
     screen = MyAddressScreen(["192.168.1.5", "100.64.0.5"], 50510)
     assert screen.ips == ["192.168.1.5", "100.64.0.5"]

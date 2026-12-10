@@ -1,8 +1,8 @@
 import asyncio
 from unittest.mock import patch
 
-from fluidus_files.crypto import compute_totp
-from fluidus_files.database import Database
+from src.crypto import compute_totp
+from src.database import Database
 
 from .test_chat_handshake import (
     _Peer,
@@ -18,7 +18,7 @@ for _name in [
 ]:
     setattr(_Peer, _name, getattr(
         __import__(
-            "fluidus_files.tui", fromlist=["FluidusApp"]
+            "src.tui", fromlist=["FluidusApp"]
         ).FluidusApp,
         _name,
     ))
@@ -29,7 +29,7 @@ def test_block_sets_state_and_table(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -54,7 +54,7 @@ def test_blocked_peer_cannot_send(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -83,7 +83,7 @@ def test_unblock_clears_state(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -110,7 +110,7 @@ def test_blocked_survives_delete(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -134,7 +134,7 @@ def test_blocked_peer_cannot_readd(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -165,7 +165,7 @@ def test_unblock_allows_readd(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -198,7 +198,7 @@ def test_blocked_persists_across_restart(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             await alice.add_contact_by_ip(
                 "127.0.0.1",

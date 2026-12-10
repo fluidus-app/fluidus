@@ -1,8 +1,8 @@
 import os
 import time
 
-from fluidus_files.config import PIN_LOCKOUT_STEPS
-from fluidus_files.database import Database
+from src.config import PIN_LOCKOUT_STEPS
+from src.database import Database
 
 
 def _setup(db_path):

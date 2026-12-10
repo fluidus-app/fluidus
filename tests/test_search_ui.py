@@ -1,6 +1,6 @@
 import os
 
-from fluidus_files.database import Database
+from src.database import Database
 
 
 def test_search_all_messages(db_path):

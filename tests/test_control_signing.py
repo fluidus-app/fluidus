@@ -1,8 +1,8 @@
 import base64
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import generate_ed25519_private
-from fluidus_files.tui import FluidusApp
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import generate_ed25519_private
+from src.tui import FluidusApp
 
 
 class _FakeApp:

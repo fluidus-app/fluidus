@@ -2,8 +2,8 @@ import time
 
 import pytest
 
-from fluidus_files.config import REPLAY_WINDOW_SECONDS
-from fluidus_files.tui import FluidusApp
+from src.config import REPLAY_WINDOW_SECONDS
+from src.tui import FluidusApp
 
 
 def test_valid_name_accepts():

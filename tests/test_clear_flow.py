@@ -1,6 +1,6 @@
 import os
 
-from fluidus_files.database import Database
+from src.database import Database
 
 
 def _setup(db_path):

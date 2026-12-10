@@ -3,9 +3,9 @@ import os
 from unittest.mock import AsyncMock, patch
 import pytest
 
-from fluidus_files.crypto import generate_ed25519_private, x25519_generate
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.crypto import generate_ed25519_private, x25519_generate
+from src.database import Database
+from src.tui import FluidusApp
 
 
 class _FakeApp:
@@ -68,7 +68,7 @@ def test_outbox_queues_on_failure(db_path):
     db = _setup(db_path)
     app = _FakeApp(db)
     
-    with patch("fluidus_files.tui.send_request", new_callable=AsyncMock) as mock_send:
+    with patch("src.tui.send_request", new_callable=AsyncMock) as mock_send:
         mock_send.return_value = None
         
         asyncio.run(FluidusApp.send_chat_message(app, "bob", "hello"))
@@ -84,7 +84,7 @@ def test_outbox_retry_loop(db_path):
     app = _FakeApp(db)
     app._outbox["bob"] = [{"text": "retry me", "reply_to": 0, "react_to": 0}]
     
-    with patch("fluidus_files.tui.send_request", new_callable=AsyncMock) as mock_send:
+    with patch("src.tui.send_request", new_callable=AsyncMock) as mock_send:
         mock_send.return_value = {"type": "OK"}
         
         ok = asyncio.run(FluidusApp.send_chat_message(

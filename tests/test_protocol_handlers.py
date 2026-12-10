@@ -6,8 +6,8 @@ import json
 import os
 import time
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import (
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import (
     aes_gcm_encrypt,
     chain_advance,
     chain_message_key,
@@ -18,8 +18,8 @@ from fluidus_files.crypto import (
     sign_bytes,
     x25519_generate,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 def _setup_db(db_path):
@@ -482,6 +482,7 @@ def test_handle_clear_accept_clears_messages(db_path):
     db = _setup_db(db_path)
     peer_sk = generate_ed25519_private()
     _register_bob(db, peer_sk)
+    db.set_contact_state("bob", clear_pending=1)
     db.add_message("bob", "in", "hello")
     app = _HandlerApp(db)
     msg = _signed_control(
@@ -495,7 +496,7 @@ def test_handle_clear_accept_clears_messages(db_path):
     resp = asyncio.run(app._handle_clear_accept(msg))
     assert resp == {"type": "OK"}
     assert db.get_messages("bob") == []
-
+    
 
 def test_handle_clear_reject_clears_pending(db_path):
     db = _setup_db(db_path)

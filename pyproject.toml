@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fluidus"
-version = "1.0.0"
+version = "1.1.0"
 description = "LAN based end-to-end encrypted messenger with a TUI"
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 
 dependencies = [
     "textual>=0.52.0",
-    "cryptography>=41.0.0",
+    "cryptography>=42.0.0",
     "argon2-cffi>=23.1.0",
     "winotify>=1.1.0; sys_platform == 'win32'",
 ]
@@ -24,15 +24,16 @@ classifiers = [
 ]
 
 [project.scripts]
-fluidus = "fluidus_files.main:main"
+fluidus = "src.main:main"
 
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["src", "src.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--import-mode=importlib"
-pythonpath = ["src"]
+pythonpath = ["."]

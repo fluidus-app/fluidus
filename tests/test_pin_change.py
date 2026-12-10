@@ -1,6 +1,6 @@
 import os
 
-from fluidus_files.crypto import (
+from src.crypto import (
     ed_private_to_bytes,
     ed_public_to_bytes,
     generate_ed25519_private,
@@ -9,8 +9,8 @@ from fluidus_files.crypto import (
     x25519_private_to_bytes,
     x25519_public_to_bytes,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 def _make_db(db_path, pin):

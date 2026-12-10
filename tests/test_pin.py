@@ -1,6 +1,6 @@
 import pytest
 
-from fluidus_files.tui import _check_pin_strength
+from src.tui import _check_pin_strength
 
 
 def test_valid_pin():

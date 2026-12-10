@@ -5,14 +5,14 @@ import time
 import asyncio
 import pytest
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import (
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import (
     ed_public_to_bytes,
     sign_bytes,
     generate_ed25519_private,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 class _FakeApp:
@@ -213,7 +213,7 @@ def test_handle_presence_flushes_pending_rotate(db_path):
         async def mock_send(ip, port, payload, timeout=2.0):
             return {"type": "OK"}
 
-        mp.setattr("fluidus_files.tui.send_request", mock_send)
+        mp.setattr("src.tui.send_request", mock_send)
 
         body = {k: v for k, v in presence_msg.items() if k != "signature"}
         data = CONTROL_SIG_PREFIX + json.dumps(

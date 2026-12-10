@@ -1,72 +1,56 @@
+<div align="center">
+
 # Fluidus
 
-<p align="center">
-  <a href="https://pypi.org/project/fluidus/"><img src="https://img.shields.io/pypi/v/fluidus.svg" alt="PyPI"></a>
-  <a href="https://pypi.org/project/fluidus/"><img src="https://img.shields.io/pypi/pyversions/fluidus.svg" alt="Python"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows%20%7C%20termux-lightgrey" alt="Platform">
-</p>
+**Serverless end-to-end encrypted messenger for your terminal.**
 
-<p align="center">
-  <a href="https://pypi.org/project/fluidus/"><b>Install</b></a> ·
-  <a href="#quick-start"><b>Quick Start</b></a> ·
-  <a href="#features"><b>Features</b></a> ·
-  <a href="THREAT_MODEL.md"><b>Threat Model</b></a> ·
-  <a href="SECURITY.md"><b>Security</b></a> ·
-  <a href="#contributing"><b>Contributing</b></a>
-</p>
+[![PyPI](https://img.shields.io/pypi/v/fluidus?color=blue&style=flat-square)](https://pypi.org/project/fluidus/)
+[![Python](https://img.shields.io/pypi/pyversions/fluidus?style=flat-square)](https://pypi.org/project/fluidus/)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows%20%7C%20termux-lightgrey?style=flat-square)]()
 
-A serverless, end-to-end encrypted, terminal-based messenger for local networks and routed overlays.
+No accounts. No servers. No telemetry. Just encrypted conversation over your local network.
 
-Fluidus discovers peers on the same broadcast domain over UDP, connects directly over TCP, and encrypts every message end-to-end with per-session X25519 ECDH and a symmetric hash ratchet. The local SQLite database is encrypted at rest under a random per-device master key, wrapped with your PIN via Argon2id.
+</div>
 
-No accounts. No phone numbers. No central server. No telemetry. No cloud.
+---
+
+## Why Fluidus
+
+Fluidus is a peer-to-peer messenger that runs entirely in your terminal. It finds other peers on your local network over UDP broadcast, connects to them directly over TCP, and encrypts every message end-to-end with per-session X25519 ECDH and a symmetric hash ratchet. Your local history is encrypted at rest under a random per-device master key, wrapped with Argon2id.
+
+There is no backend. There is no cloud. Nothing leaves your machine except the frames you send to your peers.
 
 ## Features
 
-- **End-to-end encryption.** X25519 ECDH for session setup; AES-256-GCM for message payloads. Every control frame is signed with Ed25519.
-- **Forward secrecy.** One-way HMAC-SHA256 ratchet per session. Old chain keys are erased after use.
-- **Encrypted local storage.** The entire database is encrypted under a random per-device master key, recoverable only via Argon2id(PIN).
-- **Serverless discovery.** UDP broadcast beacons with rotating TOTP-derived code tags. No registry, no directory.
-- **Add by code or by IP.** Works on a LAN with broadcast discovery, or across routed overlays like Tailscale, WireGuard, and ZeroTier.
-- **Persistent blocking.** Blocked peers are stored separately and survive contact deletion; the blocked list is manageable from the menu.
-- **Tamper-evident audit log.** HMAC-chained security events inside the encrypted database.
-- **PIN lockout and panic password.** Exponential lockout on failed attempts; a secondary password wipes the database on demand.
-- **Encrypted panic password.** The panic password is stored as authenticated ciphertext under Argon2id, not as a reversible hash.
-- **Auto-lock.** Configurable idle timeout locks the app when the terminal has been quiet for too long.
-- **PIN change without migration.** Re-wrap the master key under a new PIN from the menu, no data loss.
-- **Key rotation.** Rotate Ed25519 and X25519 keys without re-adding contacts; pending rotations persist across restarts.
-- **Message pagination.** Long conversations load in pages of 500; PageUp or `/older` fetches the next page.
-- **Terminal UI.** Contact list, chat log, unread badges, message history, slash commands, global search.
-- **Cross-platform notifications.** Linux, macOS, Windows, and Termux.
+| | |
+|---|---|
+| **End-to-end encryption** | X25519 ECDH for session setup, AES-256-GCM for payloads |
+| **Forward secrecy** | HMAC-SHA256 ratchet per session; old chain keys are erased |
+| **Encrypted at rest** | SQLite encrypted under a random master key, wrapped with Argon2id(PIN) |
+| **Serverless discovery** | UDP broadcast with rotating TOTP-derived code tags |
+| **Works across overlays** | Add peers by IP on Tailscale, WireGuard, ZeroTier |
+| **Persistent blocking** | Blocked peers survive contact deletion and cannot re-add |
+| **Tamper-evident audit log** | HMAC-chained security events inside the encrypted database |
+| **Panic password** | A secondary password that wipes the database on demand |
+| **PIN lockout** | Exponential backoff on repeated failed unlock attempts |
+| **Cross-platform notifications** | Linux, macOS, Windows, Termux |
 
-## Installation
-
-Fluidus requires Python 3.9 or later.
-
-Install from PyPI:
+## Install
 
 ```bash
 pip install fluidus
 ```
 
-Or from source:
-
-```bash
-git clone https://github.com/virensahti-nl/fluidus.git
-cd fluidus
-python -m pip install -e ".[test]"
-```
-
-Verify the install:
+Verify:
 
 ```bash
 fluidus --version
 ```
 
-## Quick Start
+Requires **Python 3.9+**.
 
-Launch the app:
+## Quick Start
 
 ```bash
 fluidus
@@ -74,138 +58,94 @@ fluidus
 
 On first launch you will be asked for:
 
-1. **Display name.** Shown to peers. 1 to 40 characters, no control characters.
-2. **Group code.** A shared secret of at least 12 characters. All peers that should discover and add each other must use the same group code. It is used once to derive shared keys and never stored in plaintext.
-3. **PIN.** A strong PIN of at least 12 characters, containing all four of: lowercase, uppercase, digit, symbol. It must contain at least 8 distinct characters, must not repeat any four characters in a row, and must not contain a pattern that repeats three or more times. Used to unlock the local database.
+1. **Display name** — shown to peers.
+2. **Group code** — a shared secret (12+ characters) that gates discovery. Peers with the same code can find and add each other.
+3. **PIN** — a strong password (12+ characters, mixed case, digit, symbol) that unlocks your local database.
 
-The group code is only entered once. From then on, you unlock the app with your PIN.
+Then you are inside. Press `?` at any time for the full command list.
 
-### Adding a contact
+### Add a contact
 
-1. On the peer's machine, press `Ctrl+Z` to reveal the current 8-digit add code.
-2. On your machine, enter that code in the "Add by 8-digit code" field.
-3. For routed networks, press `I` and enter the peer's IP, port, and code instead.
+1. On the peer's machine, press `Ctrl+Z` to show their 8-digit add code.
+2. On your machine, type that code into the "Add by 8-digit code" field.
 
-### Starting a chat
+For routed overlays (Tailscale, WireGuard, ZeroTier), press `I` and enter the peer's IP, port, and code.
 
-1. Select the contact in the left sidebar.
-2. Press `S` to send a chat request. The peer presses `Y` to accept.
-3. Once a session is established, type messages in the input field and press Enter.
+### Start a chat
 
-Press `?` inside the app for the full list of shortcuts and slash commands.
+1. Select the contact in the sidebar.
+2. Press `S` to send a chat request.
+3. The peer presses `Y` to accept.
 
-## Interface
+### Verify (important)
 
-### Global keys
-
-| Key | Action |
-| --- | --- |
-| `M` | Open the action menu |
-| `?` | Show help |
-| `Ctrl+Z` | Show your 8-digit add code |
-| `Ctrl+F` | Search all messages |
-| `Ctrl+L` | Lock the app |
-| `Ctrl+Q` | Quit |
-
-### Chat shortcuts
-
-| Key | Action |
-| --- | --- |
-| `A` | Focus the add-by-code input |
-| `I` | Add by IP |
-| `S` | Start or reconnect a chat |
-| `Y` / `X` | Accept / reject a chat or add request |
-| `C` / `D` | Clear history / delete contact |
-| `T` | Stop the current chat session |
-| `V` | Verify contact safety numbers |
-| `Up` / `Down` | Navigate message history |
-| `PageUp` | Load older messages |
-
-### Slash commands
-
-| Command | Action |
-| --- | --- |
-| `/help` | Show help |
-| `/menu` | Open the action menu |
-| `/addip` | Add by IP and port |
-| `/address` | Show your IPs and port |
-| `/code` | Show your add code |
-| `/verify` | Show the safety number for the current contact |
-| `/find <text>` | Search messages with the current contact |
-| `/reply <id> <text>` | Reply to a specific message |
-| `/react <id> <emoji>` | React to a specific message |
-| `/clear` | Clear local history with the current contact |
-| `/clearall` | Ask the peer to clear the history on both sides |
-| `/stop` | Stop the chat session |
-| `/older` | Load older messages |
-| `/del <id>` | Delete a specific message |
-| `/del` | Delete the most recent message |
-| `/block` | Block the currently selected contact |
-| `/unblock <name>` | Unblock a name |
-| `/blocked` | Open the blocked contacts screen |
-| `/changepin` | Change the unlock PIN |
-| `/rotations` | Show pending key rotations |
-| `/version` | Print the current version |
+Press `V` on a contact, then compare the 60-digit safety number out-of-band — over a call, in person, or on any channel you already trust. This is the only defence against a first-contact man-in-the-middle. Mark the contact as verified when the numbers match.
 
 ## Security
 
-The cryptographic primitives are Ed25519, X25519, AES-256-GCM, HKDF-SHA256, HMAC-SHA256, PBKDF2-HMAC-SHA256, and Argon2id. Message bodies are padded to 256-byte blocks to hide plaintext length. Database rows are bound to their context via AAD so ciphertexts cannot be swapped between rows.
+Fluidus uses **Ed25519**, **X25519**, **AES-256-GCM**, **HKDF-SHA256**, **HMAC-SHA256**, **PBKDF2-HMAC-SHA256**, and **Argon2id**. Message bodies are padded to 256-byte blocks. Reply and reaction targets are carried inside the encrypted payload. Database rows are bound to their context via AAD, so ciphertexts cannot be swapped between rows.
 
-The panic password is stored as `v1:` followed by Base64 of `nonce || AES-256-GCM(Argon2id(pin, salt), 32-byte marker)`. There is no reversible path back to the PIN, and the raw Argon2id output is never written to disk. Verification requires running the full Argon2id KDF and passing the 128-bit GCM authentication tag, followed by a constant-time comparison against the fixed marker.
+The panic password is stored as authenticated ciphertext, not a hash. Verifying it requires running the full Argon2id KDF and passing the AES-GCM authentication tag.
 
-Fluidus defends against passive network observers, active network attackers without keys, replay, database theft, PIN brute-force, offline brute-force of the panic password, and unwanted peers through persistent blocking. It does **not** defend against a rooted device while unlocked, traffic analysis, a compromised peer, or a first-contact man-in-the-middle without out-of-band safety-number verification. It has not been independently audited.
+**Fluidus protects you from:** passive observers, active attackers without keys, replay, database theft, offline PIN brute-force, and unwanted peers.
 
-The full threat model, including assumptions, adversary capabilities, and residual risk, is in [`THREAT_MODEL.md`](THREAT_MODEL.md). Reporting information and known limitations are in [`SECURITY.md`](SECURITY.md).
+**Fluidus does not protect you from:** a rooted device while unlocked, traffic analysis, a compromised peer, or a first-contact man-in-the-middle without out-of-band verification.
 
-## Configuration and Storage
+Fluidus has **not** been independently audited. Do not rely on it for communication where a compromise would cause serious harm.
+
+See [`THREAT_MODEL.md`](THREAT_MODEL.md) for the full analysis, and [`SECURITY.md`](SECURITY.md) for reporting and known limitations.
+
+## Storage
 
 | Path | Purpose |
-| --- | --- |
+|---|---|
 | `~/.fluidus/` | Base directory, mode `0700` |
 | `~/.fluidus/fluidus.db` | Encrypted SQLite database, mode `0600` |
-| `~/.fluidus/fluidus.db-wal` | SQLite WAL file |
-| `~/.fluidus/fluidus.db-shm` | SQLite shared memory file |
-| `~/.fluidus/fluidus.db-journal` | SQLite rollback journal |
 
 | Port | Protocol | Purpose |
-| --- | --- | --- |
-| `50505/udp` | UDP broadcast | Discovery beacons |
-| `50510-50600/tcp` | TCP | Peer-to-peer control and message frames |
+|---|---|---|
+| `50505/udp` | UDP broadcast | Peer discovery |
+| `50510-50600/tcp` | TCP | Control and message frames |
 
-The TCP port is chosen on first launch from the range and stored in the encrypted identity record. If the port is already in use on startup, a new one is selected automatically.
+To back up Fluidus, copy `~/.fluidus/fluidus.db` (and the `-wal` / `-shm` files while the app is running) to a secure location. The backup is useless without the PIN.
 
-To back up Fluidus, copy `~/.fluidus/fluidus.db` (and the `-wal` and `-shm` files while the app is running) to a secure location. The backup is useless without the PIN.
+## Commands
 
-## Changelog
+| Key | Action |
+|---|---|
+| `M` | Open menu |
+| `?` | Help |
+| `Ctrl+Z` | Show add code |
+| `Ctrl+F` | Search all messages |
+| `Ctrl+L` | Lock |
+| `Ctrl+Q` | Quit |
+| `S` / `Y` / `X` | Start / accept / reject chat |
+| `V` | Verify contact |
+| `T` | Stop chat |
+| `PageUp` | Load older messages |
 
-### v1.0.0
+Slash commands (`/help`, `/find`, `/reply`, `/react`, `/block`, `/unblock`, `/changepin`, `/rotations`) are listed inside the app.
 
-- Initial release of Fluidus.
-- Serverless UDP discovery with rotating TOTP-derived code tags.
-- Per-session X25519 ECDH and HMAC-SHA256 hash ratchet.
-- Ed25519 signatures on every control and message frame.
-- AES-256-GCM message payloads padded to 256-byte blocks.
-- Encrypted local SQLite database under a random per-device master key wrapped with Argon2id(PIN).
-- HMAC-chained audit log inside the encrypted database.
-- PIN lockout on repeated failed attempts.
-- Encrypted panic password (authenticated ciphertext under Argon2id).
-- Persistent blocklist that survives contact deletion.
-- Auto-lock, PIN change, and key rotation.
-- Message pagination and global search.
-- Terminal UI with contact list, chat log, unread badges, and slash commands.
-- Cross-platform desktop notifications on Linux, macOS, Windows, and Termux.
+## Development
 
-## Contributing
+```bash
+git clone https://github.com/fluidus-app/fluidus.git
+cd fluidus
+python -m pip install -e ".[test]"
+pytest
+```
 
-Issues and pull requests are welcome. Please:
-
-- Open an issue before a large change so the design can be discussed.
-- Include a test for any behavioral change.
-- Run `pytest` before opening a pull request.
-- For anything security-related, follow the note in [`SECURITY.md`](SECURITY.md).
+Pull requests are welcome. Open an issue before a large change so the design can be discussed. For anything security-related, see [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+Fluidus is licensed under the **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later).
 
-Fluidus is provided as-is, without warranty of any kind. Review the threat model before relying on it for sensitive communication.
+You are free to use, study, modify, and share Fluidus. If you run a modified version as a network service, the AGPL requires you to publish your changes. See [`LICENSE`](LICENSE) for the full terms.
+
+This is how Fluidus is designed to stay free for everyone, including the people who come after you.
+---
+
+<div align="center">
+<sub>Fluidus is provided as-is, without warranty of any kind. Review the threat model before relying on it for sensitive communication.</sub>
+</div>

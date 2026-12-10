@@ -2,8 +2,8 @@ import asyncio
 
 import pytest
 
-from fluidus_files.config import MAX_FRAME_SIZE
-from fluidus_files.network import Server, send_request
+from src.config import MAX_FRAME_SIZE
+from src.network import Server, send_request
 
 
 def test_send_request_unreachable():

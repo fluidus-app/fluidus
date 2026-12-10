@@ -8,19 +8,19 @@ import os
 import time
 from unittest.mock import AsyncMock, patch
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import (
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import (
     ed_public_to_bytes,
     generate_ed25519_private,
     sign_bytes,
     x25519_generate,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 def test_public_names_importable():
-    from fluidus_files.tui import (
+    from src.tui import (
         AddByIpScreen,
         AddCodeScreen,
         ConfirmScreen,
@@ -53,13 +53,13 @@ def test_public_names_importable():
 
 
 def test_helpers_reexported():
-    from fluidus_files.tui import (
+    from src.tui import (
         _check_pin_strength,
         _valid_ipv4,
         _valid_port,
         get_local_ips,
     )
-    from fluidus_files.tui.helpers import (
+    from src.tui.helpers import (
         _check_pin_strength as orig_check,
         _valid_ipv4 as orig_v4,
         _valid_port as orig_port,
@@ -72,23 +72,23 @@ def test_helpers_reexported():
 
 
 def test_contact_item_reexported():
-    from fluidus_files.tui import ContactItem
-    from fluidus_files.tui.contact_item import (
+    from src.tui import ContactItem
+    from src.tui.contact_item import (
         ContactItem as OrigContactItem,
     )
     assert ContactItem is OrigContactItem
 
 
 def test_main_screen_reexported():
-    from fluidus_files.tui import MainScreen
-    from fluidus_files.tui.main_screen import (
+    from src.tui import MainScreen
+    from src.tui.main_screen import (
         MainScreen as OrigMainScreen,
     )
     assert MainScreen is OrigMainScreen
 
 
 def test_screens_reexported():
-    from fluidus_files.tui import (
+    from src.tui import (
         AddByIpScreen,
         AddCodeScreen,
         ConfirmScreen,
@@ -100,7 +100,7 @@ def test_screens_reexported():
         StartupScreen,
         VerifyScreen,
     )
-    from fluidus_files.tui.screens import (
+    from src.tui.screens import (
         AddByIpScreen as OrigAddByIp,
         AddCodeScreen as OrigAddCode,
         ConfirmScreen as OrigConfirm,
@@ -126,29 +126,29 @@ def test_screens_reexported():
 
 def test_submodules_importable():
     for mod in (
-        "fluidus_files.tui",
-        "fluidus_files.tui.app",
-        "fluidus_files.tui.app_handlers",
-        "fluidus_files.tui.helpers",
-        "fluidus_files.tui.contact_item",
-        "fluidus_files.tui.main_screen",
-        "fluidus_files.tui.screens",
-        "fluidus_files.tui.screens.confirm",
-        "fluidus_files.tui.screens.search",
-        "fluidus_files.tui.screens.add_code",
-        "fluidus_files.tui.screens.add_by_ip",
-        "fluidus_files.tui.screens.my_address",
-        "fluidus_files.tui.screens.panic",
-        "fluidus_files.tui.screens.menu",
-        "fluidus_files.tui.screens.verify",
-        "fluidus_files.tui.screens.help",
-        "fluidus_files.tui.screens.startup",
+        "src.tui",
+        "src.tui.app",
+        "src.tui.app_handlers",
+        "src.tui.helpers",
+        "src.tui.contact_item",
+        "src.tui.main_screen",
+        "src.tui.screens",
+        "src.tui.screens.confirm",
+        "src.tui.screens.search",
+        "src.tui.screens.add_code",
+        "src.tui.screens.add_by_ip",
+        "src.tui.screens.my_address",
+        "src.tui.screens.panic",
+        "src.tui.screens.menu",
+        "src.tui.screens.verify",
+        "src.tui.screens.help",
+        "src.tui.screens.startup",
     ):
         importlib.import_module(mod)
 
 
 def test_handlers_mixin_binds_to_app():
-    from fluidus_files.tui.app_handlers import HandlersMixin
+    from src.tui.app_handlers import HandlersMixin
 
     assert issubclass(FluidusApp, HandlersMixin)
     for name in (
@@ -177,7 +177,7 @@ def test_handlers_mixin_binds_to_app():
 
 
 def test_package_send_request_patchable():
-    from fluidus_files import tui as tui_pkg
+    from src import tui as tui_pkg
 
     original = tui_pkg.send_request
     assert callable(original)
@@ -190,8 +190,8 @@ def test_package_send_request_patchable():
 
 
 def test_app_module_send_request_delegates():
-    from fluidus_files import tui as tui_pkg
-    from fluidus_files.tui import app as app_mod
+    from src import tui as tui_pkg
+    from src.tui import app as app_mod
 
     sentinel = {"sentinel": True}
 
@@ -210,8 +210,8 @@ def test_app_module_send_request_delegates():
 
 
 def test_handlers_module_send_request_delegates():
-    from fluidus_files import tui as tui_pkg
-    from fluidus_files.tui import app_handlers as handlers_mod
+    from src import tui as tui_pkg
+    from src.tui import app_handlers as handlers_mod
 
     sentinel = {"sentinel": True}
 
@@ -288,7 +288,7 @@ def test_patching_package_affects_add_contact_by_ip(
     app = _App()
 
     with patch(
-        "fluidus_files.tui.send_request",
+        "src.tui.send_request",
         new_callable=AsyncMock,
     ) as mock_send:
         mock_send.return_value = None
@@ -375,7 +375,7 @@ def test_patching_package_affects_send_chat_message(
     app = _App()
 
     with patch(
-        "fluidus_files.tui.send_request",
+        "src.tui.send_request",
         new_callable=AsyncMock,
     ) as mock_send:
         mock_send.return_value = {"type": "OK"}
@@ -473,7 +473,7 @@ def test_patching_package_affects_handle_presence(db_path):
     app = _App()
 
     with patch(
-        "fluidus_files.tui.send_request",
+        "src.tui.send_request",
         new_callable=AsyncMock,
     ) as mock_send:
         mock_send.return_value = {"type": "OK"}

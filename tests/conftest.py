@@ -18,7 +18,7 @@ def db_path():
 
 @pytest.fixture
 def two_databases(db_path):
-    from fluidus_files.database import Database
+    from src.database import Database
 
     path_a = db_path + ".a"
     path_b = db_path + ".b"

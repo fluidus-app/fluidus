@@ -4,8 +4,8 @@ import os
 from textual.app import App
 from textual.widgets import Button
 
-from fluidus_files.database import Database
-from fluidus_files.tui.screens.blocked import BlockedScreen
+from src.database import Database
+from src.tui.screens.blocked import BlockedScreen
 
 
 def _identity(db):

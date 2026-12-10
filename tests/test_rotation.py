@@ -2,12 +2,12 @@ import asyncio
 import os
 from unittest.mock import AsyncMock, patch
 
-from fluidus_files.crypto import (
+from src.crypto import (
     generate_ed25519_private,
     x25519_generate,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 class _NoDiscovery:
@@ -78,7 +78,7 @@ def test_rotate_blocked_when_pending(db_path):
     original_ed_hex = db.get_identity()["ed_public_hex"]
     app._pending_rotates["bob"] = {"type": "ROTATE"}
     with patch(
-        "fluidus_files.tui.send_request",
+        "src.tui.send_request",
         new_callable=AsyncMock,
     ) as mock_send:
         asyncio.run(FluidusApp.rotate_keys(app))
@@ -95,7 +95,7 @@ def test_rotate_proceeds_when_pending_empty(db_path):
     app = _FakeApp(db)
     original_ed_hex = db.get_identity()["ed_public_hex"]
     with patch(
-        "fluidus_files.tui.send_request",
+        "src.tui.send_request",
         new_callable=AsyncMock,
     ) as mock_send:
         mock_send.return_value = {"type": "OK"}

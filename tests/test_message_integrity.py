@@ -1,7 +1,7 @@
 import os
 
-from fluidus_files.crypto import decrypt_json, encrypt_json
-from fluidus_files.database import Database, _msg_aad
+from src.crypto import decrypt_json, encrypt_json
+from src.database import Database, _msg_aad
 
 
 def _setup(db_path):

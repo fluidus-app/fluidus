@@ -1,6 +1,6 @@
 import inspect
 
-from fluidus_files.tui import MainScreen
+from src.tui import MainScreen
 
 
 def test_action_clear_chat_is_sync():
@@ -52,7 +52,7 @@ def test_action_reject_is_async():
 
 
 def test_menu_has_all_action_ids():
-    from fluidus_files.tui import MenuScreen
+    from src.tui import MenuScreen
 
     expected = {
         "m-start",

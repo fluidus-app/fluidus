@@ -1,7 +1,7 @@
 import os
 
-from fluidus_files.database import Database
-from fluidus_files.config import UNREAD_MAX
+from src.database import Database
+from src.config import UNREAD_MAX
 
 
 def _setup(db_path):

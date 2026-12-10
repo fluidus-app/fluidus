@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from fluidus_files.database import Database, SCHEMA_VERSION
+from src.database import Database, SCHEMA_VERSION
 
 
 def _make_identity(db, name="alice", master=None, group=None):

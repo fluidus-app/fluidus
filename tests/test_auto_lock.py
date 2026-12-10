@@ -1,6 +1,6 @@
 import time
 
-from fluidus_files.tui import FluidusApp
+from src.tui import FluidusApp
 
 
 class _FakeDB:

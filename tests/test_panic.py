@@ -3,17 +3,17 @@ import os
 
 import pytest
 
-from fluidus_files.config import (
+from src.config import (
     PANIC_MARKER,
     PANIC_MARKER_BYTES,
     PANIC_PREFIX,
     PANIC_SALT_BYTES,
 )
-from fluidus_files.crypto import (
+from src.crypto import (
     aes_gcm_encrypt,
     derive_pin_key,
 )
-from fluidus_files.database import Database
+from src.database import Database
 
 
 def _setup(db_path):
@@ -159,8 +159,8 @@ def test_panic_pin_marker_content_verified(db_path):
     row = db._security_row()
     stored = row["panic_pin_hash"]
     salt = bytes(row["panic_pin_salt"])
-    from fluidus_files.config import PANIC_AAD
-    from fluidus_files.crypto import aes_gcm_decrypt
+    from src.config import PANIC_AAD
+    from src.crypto import aes_gcm_decrypt
     payload = stored[len(PANIC_PREFIX):]
     blob = base64.b64decode(payload)
     nonce = blob[:12]

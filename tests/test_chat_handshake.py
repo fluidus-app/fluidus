@@ -2,8 +2,8 @@ import asyncio
 import time
 from unittest.mock import patch
 
-from fluidus_files.config import CONTROL_SIG_PREFIX
-from fluidus_files.crypto import (
+from src.config import CONTROL_SIG_PREFIX
+from src.crypto import (
     compute_totp,
     ed_private_to_bytes,
     ed_public_to_bytes,
@@ -13,8 +13,8 @@ from fluidus_files.crypto import (
     x25519_private_to_bytes,
     x25519_public_to_bytes,
 )
-from fluidus_files.database import Database
-from fluidus_files.tui import FluidusApp
+from src.database import Database
+from src.tui import FluidusApp
 
 
 class _NoDiscovery:
@@ -197,7 +197,7 @@ def test_full_chat_handshake(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             ok = await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -284,7 +284,7 @@ def test_chat_reject_cleans_local_ephemeral(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             ok = await alice.add_contact_by_ip(
                 "127.0.0.1",
@@ -322,7 +322,7 @@ def test_chat_stop_clears_outbox(db_path):
 
     async def run():
         with patch(
-            "fluidus_files.tui.send_request", fake_send
+            "src.tui.send_request", fake_send
         ):
             ok = await alice.add_contact_by_ip(
                 "127.0.0.1",
